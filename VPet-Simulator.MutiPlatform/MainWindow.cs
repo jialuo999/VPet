@@ -1,5 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Platform;
+using Avalonia.Wayland;
 using LinePutScript;
 using LinePutScript.Converter;
 using LinePutScript.Localization;
@@ -504,6 +505,7 @@ public partial class MainWindow
         toolBar.MenuMODConfig.Items.Add(mod);
 
         toolBar.AddMenuButton(ToolBar.MenuType.Setting, "退出桌宠".Translate(), () => { toolBar.Hide(); Close(); });
+        toolBar.AddMenuButton(ToolBar.MenuType.Setting, "输入法测试", ToggleInputMethodTest);
         if (Set.DeBug)
             toolBar.AddMenuButton(ToolBar.MenuType.Setting, "开发控制台".Translate(), () => { toolBar.Hide(); ShowConsole(); });
         toolBar.AddMenuButton(ToolBar.MenuType.Setting, "照片图库".Translate(), () => ShowGallery());
@@ -811,12 +813,17 @@ public partial class MainWindow
     /// 设置点击穿透到后面透明的窗口
     /// </summary>
     /// Windows 上照 Windows 版做: 给窗口加 WS_EX_TRANSPARENT.
-    /// Linux/macOS 的穿透 (X11 输入区域 / NSWindow.ignoresMouseEvents) 本期不做, 菜单项留着, 点了不生效.
+    /// Linux 的 Wayland layer 窗口通过平台能力设置输入区域; X11/macOS 暂不处理.
     public void SetTransparentHitThrough()
     {
         HitThrough = !HitThrough;
         NotifyIcon_HitThrough.IsChecked = HitThrough;
-        //跨平台: 鼠标穿透靠 Win32 的 WS_EX_TRANSPARENT, Linux/macOS 本期留空操作 (菜单项与状态照旧)
+        if (OperatingSystem.IsLinux()
+            && PlatformImpl?.TryGetFeature(typeof(IWaylandSurfaceHitTestFeature))
+                is IWaylandSurfaceHitTestFeature hitTestFeature)
+            hitTestFeature.SetHitTestVisible(!HitThrough);
+
+        // Windows 使用 WS_EX_TRANSPARENT; 其他后端不调用 Win32.
         var handle = OperatingSystem.IsWindows() ? (TryGetPlatformHandle()?.Handle ?? IntPtr.Zero) : IntPtr.Zero;
         if (HitThrough)
         {
@@ -862,6 +869,7 @@ public partial class MainWindow
     /// </summary>
     public void RemoveTalkBox()
     {
+        CloseInputMethodTest();
         if (TalkBox != null)
         {
             Main.ToolBar!.MainGrid.Children.Remove(TalkBox);
