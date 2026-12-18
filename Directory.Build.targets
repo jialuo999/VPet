@@ -1,0 +1,6 @@
+<Project>
+  <Import Project="$(MSBuildThisFileDirectory)build/Avalonia.Source.targets"
+          Condition="'$(UseLocalAvalonia)' == 'true' and
+                     ('$(MSBuildProjectName)' == 'VPet-Simulator.MutiPlatform' or
+                      '$(MSBuildProjectName)' == 'VPet_Simulator.Core.MutiPlatform')" />
+</Project>

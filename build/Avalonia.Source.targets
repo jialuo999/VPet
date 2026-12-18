@@ -1,0 +1,21 @@
+<Project>
+  <ItemGroup>
+    <PackageReference Remove="Avalonia;Avalonia.Desktop;Avalonia.Wayland;Avalonia.Themes.Simple" />
+    <ProjectReference Include="$(AvaloniaSourceRoot)/packages/Avalonia/Avalonia.csproj" />
+    <ProjectReference Include="$(AvaloniaSourceRoot)/src/tools/Avalonia.Generators/Avalonia.Generators.csproj"
+                      OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'VPet-Simulator.MutiPlatform'">
+    <ProjectReference Include="$(AvaloniaSourceRoot)/src/Avalonia.Desktop/Avalonia.Desktop.csproj" />
+    <ProjectReference Include="$(AvaloniaSourceRoot)/src/Avalonia.Wayland/Avalonia.Wayland.csproj" />
+    <ProjectReference Include="$(AvaloniaSourceRoot)/src/Avalonia.Themes.Simple/Avalonia.Themes.Simple.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <AvaloniaMainPackageVersion>12.3.999</AvaloniaMainPackageVersion>
+    <EnableAvaloniaXamlCompilation>true</EnableAvaloniaXamlCompilation>
+  </PropertyGroup>
+  <Import Project="$(AvaloniaSourceRoot)/build/BuildTargets.targets" />
+  <Import Project="$(AvaloniaSourceRoot)/src/tools/Avalonia.Generators/Avalonia.Generators.props" />
+</Project>

@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <AvaloniaSourceRoot Condition="'$(AvaloniaSourceRoot)' == ''">$(MSBuildThisFileDirectory)../Avalonia</AvaloniaSourceRoot>
+    <UseLocalAvalonia Condition="'$(UseLocalAvalonia)' == ''">true</UseLocalAvalonia>
+  </PropertyGroup>
+</Project>
