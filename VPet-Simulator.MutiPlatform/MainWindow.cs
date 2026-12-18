@@ -845,6 +845,7 @@ public partial class MainWindow
             else
                 Opacity = 1;
         }
+        winSetting?.RefreshHitThroughState();
     }
 
     public List<ITalkAPI> TalkAPI { get; } = new List<ITalkAPI>();
