@@ -109,11 +109,12 @@ public partial class BuffViewer : Border, IDisposable
         {
             if (e.Key == Key.Escape) { popup.IsOpen = false; e.Handled = true; }
         };
-        Entry.AttachedToVisualTree += Entry_Loaded;
+        // Refresh visibility only after the entry's descendants have attached.
+        Entry.Loaded += Entry_Loaded;
         Entry.DetachedFromVisualTree += Entry_Unloaded;
     }
 
-    private void Entry_Loaded(object? sender, VisualTreeAttachmentEventArgs e)
+    private void Entry_Loaded(object? sender, RoutedEventArgs e)
     {
         mw.Main.ToolBar.EventMenuPanelShow += RefreshEntry;
         mw.Main.ToolBar.PointerExited += PauseAutoHide;
@@ -255,7 +256,7 @@ public partial class BuffViewer : Border, IDisposable
     public void Dispose()
     {
         popup.Closed -= Popup_Closed;
-        Entry.AttachedToVisualTree -= Entry_Loaded;
+        Entry.Loaded -= Entry_Loaded;
         Entry.DetachedFromVisualTree -= Entry_Unloaded;
         Entry_Unloaded(this, null);
         mw.Main.ToolBar.gdPanel.Children.Remove(popup);
