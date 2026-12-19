@@ -1,12 +1,12 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <RootNamespace>VPet_Simulator.Core.MutiPlatform</RootNamespace>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.1" />
+    <ProjectReference Include="..\..\Avalonia\src\Avalonia\Avalonia.csproj" />
     <PackageReference Include="LinePutScript" Version="1.11.9" />
     <!--
     本地化用的是跨平台版而不是 Windows 版用的 LinePutScript.Localization.WPF ——

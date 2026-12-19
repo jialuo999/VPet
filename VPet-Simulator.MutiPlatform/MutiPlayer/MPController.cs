@@ -9,7 +9,7 @@ namespace VPet_Simulator.MutiPlatform
     /// </summary>
     /// 跨平台: 原文复制自 VPet-Simulator.Windows/MutiPlayer/MPController.cs. 平台差异与 MWController 相同:
     /// SystemParameters.PrimaryScreenWidth/Height 换成 MWController.PrimaryScreen (设备无关单位),
-    /// 原生 Wayland 下不能自设窗口位置 (见 MWController.CanPositionWindow), Screen.FromHandle 换成 Avalonia 的 Screens
+    /// 普通 Wayland 窗口不能自设位置，layer 窗口按访客自身能力判断, Screen.FromHandle 换成 Avalonia 的 Screens
     public class MPController : IController
     {
         readonly MPFriends mp;
@@ -18,11 +18,14 @@ namespace VPet_Simulator.MutiPlatform
         {
             this.mp = mp;
             this.mw = mw;
+            CanPositionWindow = WindowPositioning.CanPosition(mp);
         }
+
+        public bool CanPositionWindow { get; }
 
         public double GetWindowsDistanceLeft()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return MWController.FarAway * ZoomRatio;
             return mp.Dispatcher.Invoke(() =>
             {
@@ -33,7 +36,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public double GetWindowsDistanceUp()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return MWController.FarAway * ZoomRatio;
             return mp.Dispatcher.Invoke(() =>
             {
@@ -44,7 +47,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public double GetWindowsDistanceRight()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return MWController.FarAway * ZoomRatio;
             return mp.Dispatcher.Invoke(() =>
             {
@@ -55,7 +58,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public double GetWindowsDistanceDown()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return MWController.FarAway * ZoomRatio;
             return mp.Dispatcher.Invoke(() =>
             {
@@ -66,7 +69,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public void MoveWindows(double X, double Y)
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return;
             mp.Dispatcher.Invoke(() =>
             {
@@ -86,7 +89,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public void ResetPosition()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return;
             mp.Dispatcher.Invoke(() =>
             {
@@ -111,7 +114,7 @@ namespace VPet_Simulator.MutiPlatform
                     MoveWindows(x, y);
             });
         }
-        public bool CheckPosition() => mw.MWController.CanPositionWindow && mp.Dispatcher.Invoke(() =>
+        public bool CheckPosition() => CanPositionWindow && mp.Dispatcher.Invoke(() =>
                GetWindowsDistanceUp() < -0.25 * mp.ActualHeight && GetWindowsDistanceDown() < mw.MWController.PrimaryScreen.Height
             || GetWindowsDistanceDown() < -0.25 * mp.ActualHeight && GetWindowsDistanceUp() < mw.MWController.PrimaryScreen.Height
             || GetWindowsDistanceLeft() < -0.25 * mp.ActualWidth && GetWindowsDistanceRight() < mw.MWController.PrimaryScreen.Width
@@ -132,7 +135,7 @@ namespace VPet_Simulator.MutiPlatform
 
         public bool IfInActivateScreen()
         {
-            if (!mw.MWController.CanPositionWindow)
+            if (!CanPositionWindow)
                 return true;
             //跨平台: Avalonia 的 Dispatcher 没有 HasShutdownStarted, 退出中的情况由下面的 try/catch 兜住
             return mp.Dispatcher.Invoke(() =>
