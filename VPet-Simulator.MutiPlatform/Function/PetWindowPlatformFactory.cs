@@ -19,7 +19,7 @@ internal static class PetWindowPlatformFactory
                 Layer = LayerShellLayer.Top,
                 Anchor = LayerShellAnchor.Top | LayerShellAnchor.Left,
                 ExclusiveZone = -1,
-                KeyboardInteractivity = LayerShellKeyboardInteractivity.None,
+                KeyboardInteractivity = LayerShellKeyboardInteractivity.OnDemand,
                 Width = 250,
                 Height = 250,
                 Namespace = "vpet",

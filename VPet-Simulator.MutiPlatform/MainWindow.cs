@@ -505,7 +505,6 @@ public partial class MainWindow
         toolBar.MenuMODConfig.Items.Add(mod);
 
         toolBar.AddMenuButton(ToolBar.MenuType.Setting, "退出桌宠".Translate(), () => { toolBar.Hide(); Close(); });
-        toolBar.AddMenuButton(ToolBar.MenuType.Setting, "输入法测试", ToggleInputMethodTest);
         if (Set.DeBug)
             toolBar.AddMenuButton(ToolBar.MenuType.Setting, "开发控制台".Translate(), () => { toolBar.Hide(); ShowConsole(); });
         toolBar.AddMenuButton(ToolBar.MenuType.Setting, "照片图库".Translate(), () => ShowGallery());
@@ -870,7 +869,6 @@ public partial class MainWindow
     /// </summary>
     public void RemoveTalkBox()
     {
-        CloseInputMethodTest();
         if (TalkBox != null)
         {
             Main.ToolBar!.MainGrid.Children.Remove(TalkBox);
